@@ -13,7 +13,7 @@
 
 [功能特性](#-功能特性) • [下载安装](#-下载安装) • [使用指南](#-使用指南) • [构建开发](#-构建开发)
 
-<img src="https://raw.githubusercontent.com/Aproew/AdobeLauncher/main/screenshots/preview.png" alt="Adobe Launcher Preview" width="800">
+<img src="resources/icons/AdobeLauncherPreview.png" alt="Adobe Launcher Preview" width="800">
 
 </div>
 
@@ -70,7 +70,7 @@
 
 1. 从 [Releases](https://github.com/Aproew/AdobeLauncher/releases) 下载 `AdobeLauncher-Portable-x.x.x.zip`
 2. 解压到任意目录
-3. 运行 `AdobeLauncher.exe`
+3. 运行 `dist目录下的AdobeLauncher.exe`
 
 #### 方式三：从源码运行
 
@@ -101,7 +101,7 @@ python main.py
 | **启动程序** | 点击程序卡片上的「启动」按钮或直接点击卡片 |
 | **搜索程序** | 在顶部搜索框输入程序名称 |
 | **切换分类** | 点击左侧边栏的分类名称 |
-| **刷新列表** | 按 `F5` 或点击「刷新列表」按钮（强制重新扫描） |
+| **刷新列表** | 点击「刷新列表」按钮（强制重新扫描） |
 
 ### 右键菜单
 
@@ -111,15 +111,7 @@ python main.py
 - 🏷️ **更改分类** - 修改程序分类
 - 👁️ **隐藏此程序** - 在主界面中隐藏
 
-### 快捷键
 
-| 快捷键 | 功能 |
-|--------|------|
-| `F5` | 刷新程序列表 |
-| `Esc` | 返回全部程序视图 / 清除搜索 |
-| `Ctrl + F` | 聚焦搜索框 |
-| `Ctrl + R` | 刷新 |
-| `Ctrl + Q` | 退出程序 |
 
 ---
 
@@ -146,46 +138,6 @@ AdobeLauncher/
 ├── AdobeLauncher.spec       # PyInstaller 配置
 └── installer.iss            # Inno Setup 脚本
 ```
-
-### 技术栈
-
-- **Python 3.8+** - 编程语言
-- **PyQt6** - 跨平台 GUI 框架
-- **pywin32** - Windows API 访问
-- **Pillow** - 图像处理
-- **PyInstaller** - 打包工具
-- **Inno Setup** - 安装程序制作
-
-### 构建步骤
-
-#### 1. 安装依赖
-
-```bash
-pip install -r requirements.txt
-```
-
-#### 2. 开发调试
-
-```bash
-python main.py
-```
-
-#### 3. 打包可执行文件
-
-```bash
-# 使用 build.bat（推荐）
-build.bat
-
-# 或手动打包
-pyinstaller AdobeLauncher.spec --clean
-```
-
-#### 4. 创建安装程序
-
-1. 安装 [Inno Setup 6.x](https://jrsoftware.org/isinfo.php)
-2. 打开 `installer.iss`
-3. 点击 Build → Compile
-4. 安装程序将生成在 `dist/installer/` 目录
 
 ---
 
@@ -254,8 +206,6 @@ pyinstaller AdobeLauncher.spec --clean
 ### 如何更新程序列表？
 如果您安装了新的 Adobe 程序，可以：
 - 点击左侧「刷新列表」按钮
-- 或按 `F5` 键
-这将强制重新扫描并更新缓存。
 
 ### 缓存会过期吗？
 缓存会在 30 天后自动失效，下次启动时会自动重新扫描。您也可以手动刷新来更新缓存。

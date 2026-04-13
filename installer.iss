@@ -1,6 +1,9 @@
 ; Adobe Launcher 安装程序脚本
 ; 使用 Inno Setup 6.x 编译
 ; 编译命令: "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+;
+; 注意：编译前请确保已运行 build.bat 生成主程序文件
+; 主程序文件应位于: dist\AdobeLauncher\AdobeLauncher.exe
 
 #define MyAppName "Adobe Launcher"
 #define MyAppVersion "1.0.0"
@@ -69,7 +72,10 @@ Source: "dist\AdobeLauncher\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignorever
 Source: "dist\AdobeLauncher\_internal\*"; DestDir: "{app}\_internal"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 ; 资源文件（如果存在）
-Source: "dist\AdobeLauncher\resources\*"; DestDir: "{app}\resources"; Flags: ignoreversion recursesubdirs createallsubdirs; Check: DirExists(ExpandConstant('{src}\dist\AdobeLauncher\resources'))
+Source: "dist\AdobeLauncher\_internal\resources\*"; DestDir: "{app}\resources"; Flags: ignoreversion recursesubdirs createallsubdirs; Check: CheckResourcesDir
+
+; 备用资源文件路径（如果资源在根目录）
+Source: "dist\AdobeLauncher\_internal\resources\*"; DestDir: "{app}\resources"; Flags: ignoreversion recursesubdirs createallsubdirs; Check: CheckResourcesDirRoot
 
 [Icons]
 ; 开始菜单快捷方式
@@ -91,10 +97,18 @@ Type: filesandordirs; Name: "{app}"
 Root: HKCU; Subkey: "Software\{#MyAppName}"; Flags: uninsdeletekey
 
 [Code]
-// 检查目录是否存在
-function DirExists(Dir: string): Boolean;
+// 检查目录是否存在（使用内置函数，无需自定义实现）
+
+// 检查 _internal 资源目录是否存在
+function CheckResourcesDir: Boolean;
 begin
-  Result := DirExists(Dir);
+  Result := DirExists(ExpandConstant('{src}\dist\AdobeLauncher\_internal\resources'));
+end;
+
+// 检查根目录资源是否存在
+function CheckResourcesDirRoot: Boolean;
+begin
+  Result := DirExists(ExpandConstant('{src}\dist\AdobeLauncher\resources'));
 end;
 
 // 安装前检查

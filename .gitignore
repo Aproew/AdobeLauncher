@@ -4,21 +4,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+*.manifest
 
 # Virtual Environment
 venv/
@@ -38,15 +24,10 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 
-# PyInstaller
-*.manifest
-*.spec
-!AdobeLauncher.spec
-
 # Build outputs
 build/
 dist/
-!dist/.gitkeep
+!dist/installer/
 
 # Logs
 *.log
@@ -58,3 +39,6 @@ settings.json
 # Temporary files
 tmp/
 temp/
+
+# Test files
+test_imports.py
