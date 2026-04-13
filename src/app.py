@@ -1,69 +1,63 @@
-"""
-Adobe Launcher 应用程序
-"""
+﻿"""Adobe Launcher application entrypoint."""
 
+from __future__ import annotations
+
+import logging
 import sys
-import os
-from PyQt6.QtWidgets import QApplication
+
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QFont, QFontDatabase
+from PyQt6.QtWidgets import QApplication
 
+from .logging_utils import setup_logging
 from .ui.main_window import MainWindow
+
+logger = logging.getLogger(__name__)
 
 
 class AdobeLauncherApp:
-    """Adobe Launcher应用程序"""
-    
-    def __init__(self):
-        self.app = None
-        self.window = None
-    
-    def run(self):
-        """运行应用程序"""
-        # 启用高DPI支持
-        if hasattr(Qt, 'AA_EnableHighDpiScaling'):
+    def __init__(self) -> None:
+        self.app: QApplication | None = None
+        self.window: MainWindow | None = None
+
+    def run(self) -> int:
+        setup_logging()
+
+        if hasattr(Qt.ApplicationAttribute, "AA_EnableHighDpiScaling"):
             QApplication.setAttribute(Qt.ApplicationAttribute.AA_EnableHighDpiScaling, True)
-        if hasattr(Qt, 'AA_UseHighDpiPixmaps'):
+        if hasattr(Qt.ApplicationAttribute, "AA_UseHighDpiPixmaps"):
             QApplication.setAttribute(Qt.ApplicationAttribute.AA_UseHighDpiPixmaps, True)
-        
-        # 创建应用
+
         self.app = QApplication(sys.argv)
         self.app.setApplicationName("Adobe Launcher")
-        self.app.setApplicationVersion("1.0.0")
+        self.app.setApplicationVersion("1.1.0")
         self.app.setOrganizationName("AdobeLauncher")
-        
-        # 设置全局字体
+
         self._setup_fonts()
-        
-        # 创建主窗口
+
         self.window = MainWindow()
         self.window.show()
-        
-        # 运行应用
+        logger.info("Application started")
+
         return self.app.exec()
-    
-    def _setup_fonts(self):
-        """设置字体"""
-        # 尝试使用Segoe UI（Windows）或系统默认字体
-        # QFontDatabase.families() 是静态方法
+
+    def _setup_fonts(self) -> None:
+        assert self.app is not None
         try:
-            available_families = QFontDatabase.families()
-            
-            if "Segoe UI" in available_families:
+            families = set(QFontDatabase.families())
+            if "Segoe UI" in families:
                 font = QFont("Segoe UI", 10)
-            elif "Microsoft YaHei" in available_families:
+            elif "Microsoft YaHei" in families:
                 font = QFont("Microsoft YaHei", 10)
             else:
                 font = QFont("Arial", 10)
         except Exception:
-            # 如果出错，使用默认字体
             font = QFont("Arial", 10)
-        
+
         self.app.setFont(font)
 
 
-def main():
-    """主入口函数"""
+def main() -> None:
     app = AdobeLauncherApp()
     sys.exit(app.run())
 
